@@ -1,16 +1,11 @@
 from pages.main_page import MainPage
 import allure
 import pytest
-from pages.main_page import MainPage
 from data import Data
 
 @allure.feature("FAQ")
 class TestFAQDropdown:
-    
-    def setup_method(self):
-        """Инициализация страницы перед новым тестом"""
-        pass
-    
+ 
 
     @allure.title("Проверка открытия текста в FAQ")
     @pytest.mark.parametrize("question_index, expected_text", [
@@ -24,15 +19,15 @@ class TestFAQDropdown:
         (7, "Да, обязательно. Всем самокатов! И Москве, и Московской области.")
     ])
     def test_faq_dropdown_text(self, driver, question_index, expected_text):
-        self.driver = driver 
-        self.driver.get(Data.URL)
         self.main_page = MainPage(driver)
-        """Прокрутка до конца страницы"""
-        self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-
+        self.main_page.open(Data.URL)
+        self.main_page.accept_cookies()
+        self.main_page.scroll_to_faq()
+        
         """Проверка текста ответа в FAQ при клике на вопрос"""
         self.main_page.click_faq_question(question_index)
         actual_text = self.main_page.get_faq_answer_text(question_index)
+        
         assert actual_text == expected_text, (
             f"Текст ответа на вопрос {question_index} не совпадает с ожидаемым.\n"
             f"Ожидаемо: {expected_text}\n"
