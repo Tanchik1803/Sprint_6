@@ -8,17 +8,17 @@ class TestMainPage:
     @allure.title('Проверка при нажатии на логотип «Самокат» переходим на домашнюю страницу сервиса')
     
     def test_click_scooter_logo(self,driver):
-        self.driver = driver
+        #self.driver = driver
         self.main_page = MainPage(driver)
         self.main_page.open(Data.URL)
         self.main_page.click_scooter_logo()
-        assert self.driver.current_url == Data.URL, "Не произошел переход на главную страницу"
+        assert self.main_page.get_current_url() == Data.URL, "Не произошел переход на главную страницу"
 
 
     @allure.title("Проверка перехода по логотипу Яндекса на главную страницу Дзена.")
     def test_click_yandex_logo_and_switch_to_dzen(self,driver):
-        self.driver = driver
+        #self.driver = driver
         self.main_page = MainPage(driver)
         self.main_page.open(Data.URL)
         self.main_page.click_yandex_logo_and_switch_to_dzen()
-        assert Data.url_dzen == self.driver.current_url, "Не произошел переход на страницу Дзена"
+        assert Data.url_dzen == self.main_page.get_current_url(), "Не произошел переход на страницу Дзена"

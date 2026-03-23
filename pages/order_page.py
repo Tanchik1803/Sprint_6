@@ -4,9 +4,6 @@ from locators.order_page_locators import OrderPageLocators
 class OrderPage(BasePage):
 
     def __init__(self, driver):
-        self.driver = driver
-    
-    def __init__(self, driver):
         super().__init__(driver)  # инициализируем BasePage
 
     def fill_first_page(self, first_name, surname, address, metro_station, phone_number):

@@ -9,37 +9,23 @@ class MainPage(BasePage):
     def __init__(self, driver):
         super().__init__(driver)  # инициализируем BasePage
 
-    def open(self,url):
-        """"Открываем страницу по URL"""
-        self.driver.get(url)
-
-    def scroll_to_faq(self):
-        """Прокрутка до конца страницы"""
-        self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-    
     def click_scooter_logo(self):
         """Клик по лого Самоката"""
         self.click_element(MainPageLocators.LOGO_SCOOTER)
         """Ждём загрузки страницы после клика"""
-        self.wait.until(EC.url_to_be(Data.URL))
+        self.wait_for_url(Data.URL)
 
     def click_yandex_logo_and_switch_to_dzen(self):
-
         """Клик по лого Яндекса"""
-        original_windows = len(self.driver.window_handles)
+        original_windows = len(self.get_window_handles())
         self.click_element(MainPageLocators.LOGO_YANDEX)
-        WebDriverWait(self.driver, 10).until(EC.number_of_windows_to_be(2))
+        self.wait_for_new_window(2)
         
-        # Ждём открытия новой вкладки
-        self.wait.until(lambda driver: len(driver.window_handles) > original_windows)
-
         # Переход на новую вкладку
-        new_window = self.driver.window_handles[-1]
-        self.driver.switch_to.window(new_window)
-
+        new_window = self.get_window_handles()[-1]
+        self.switch_to_window(new_window)
         # Ожидание загрузки страницы
-        self.wait.until(EC.url_to_be(Data.url_dzen))
-
+        self.wait_for_url(Data.url_dzen)
 
     def accept_cookies(self):
         """Принимаем куки, если всплывающее окно появилось"""
@@ -55,6 +41,10 @@ class MainPage(BasePage):
         """Клик по нижней кнопке Заказать"""
         self.accept_cookies()
         self.click_element(MainPageLocators.ORDER_BOTTOM_BUTTON)
+    
+    def scroll_to_faq(self):
+        """Прокрутка до FAQ"""
+        self.scroll_to_bottom()
     
     def click_faq_question(self,index):
         """Кликаем на вопрос""" 
